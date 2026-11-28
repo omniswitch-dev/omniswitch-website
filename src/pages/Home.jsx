@@ -60,12 +60,12 @@ function GatewayFlow() {
         <span className="flow-label">YOUR APPLICATION</span>
         <span>Apps, SDKs & agents</span>
       </div>
-      <span className="flow-connector" aria-hidden="true" />
+      <ArrowRight className="flow-arrow" aria-hidden="true" />
       <div className="flow-gateway">
         <BrandMark size={28} />
         <span>OmniSwitch</span>
       </div>
-      <span className="flow-connector" aria-hidden="true" />
+      <ArrowRight className="flow-arrow" aria-hidden="true" />
       <div className="flow-endpoint">
         <span className="flow-label">YOUR UPSTREAMS</span>
         <span>Models & MCP tools</span>
