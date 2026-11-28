@@ -1,7 +1,13 @@
 import PageShell, { PageSection } from '../components/PageShell.jsx'
 import { CodePanel, TextLink } from '../components/UI.jsx'
-import { installCommand, productDoc } from '../data/product.js'
+import { installCommand, productDoc, repoUrl } from '../data/product.js'
 import release from '../data/release.json'
+
+const failoverCommit = 'ddeb331528d27e5a82bf2b25012475ff73c9e352'
+const failoverDemo = `git clone ${repoUrl}.git omniswitch-failover &&
+  cd omniswitch-failover &&
+  git checkout --detach ${failoverCommit} &&
+  go run ./cmd/gateway demo`
 
 const configuration = `apiVersion: omniswitch.dev/v1
 kind: GatewayConfig
@@ -32,8 +38,23 @@ export default function Quickstart() {
     <PageShell
       eyebrow="GET STARTED"
       title="Quickstart"
-      lede="Run OmniSwitch locally and send your first model request."
+      lede="Try failover locally or connect your first model provider."
+      updated="2026-11-28"
     >
+      <PageSection id="failover" title="Try failover without an API key">
+        <p>
+          Use Git and Go 1.26 or newer to run two local mock providers. The same model alias
+          switches to the backup when the primary returns HTTP 503, then returns to the primary
+          after recovery. The terminal shows each provider attempt.
+        </p>
+        <CodePanel title="Run the local failover demo" language="Shell" code={failoverDemo} />
+        <div className="guide-actions">
+          <TextLink href="#install">Connect a provider</TextLink>
+          <TextLink href={`${repoUrl}/blob/${failoverCommit}/docs/FAILOVER_QUICKSTART.md`}>
+            Run the manual walkthrough
+          </TextLink>
+        </div>
+      </PageSection>
       <PageSection id="install" title="1. Build the gateway">
         <p>
           This guide uses a pinned development source. You need Git, Go{' '}

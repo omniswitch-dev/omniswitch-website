@@ -1,0 +1,192 @@
+.failover-trace {
+  --trace-bg: #211e24;
+  --trace-line: #514851;
+  --trace-text: #fcf8f5;
+  --trace-muted: #c4b9c2;
+  --trace-mark: #e8bea1;
+  --trace-success: #a7d3b6;
+  display: grid;
+  gap: 15px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 23px;
+  color: var(--trace-text);
+  background: var(--trace-bg);
+  border: 1px solid var(--trace-line);
+  border-radius: 7px;
+  text-align: left;
+}
+
+.failover-trace-heading,
+.failover-trace-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.failover-trace-heading strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.failover-trace-heading > span {
+  color: var(--trace-muted);
+  font: 11px/1.5 var(--font-mono);
+}
+
+.failover-trace-request {
+  display: grid;
+  gap: 4px;
+  padding: 11px 0 0;
+  border-top: 1px solid var(--trace-line);
+}
+
+.failover-trace-request code {
+  font: 12px/1.5 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.failover-trace-request b {
+  color: var(--trace-mark);
+  font-weight: 600;
+}
+
+.failover-trace-request span {
+  color: var(--trace-muted);
+}
+
+.failover-trace-modes {
+  display: none;
+  justify-self: start;
+  border: 1px solid var(--trace-line);
+  border-radius: 4px;
+}
+
+.js-enabled .failover-trace-modes {
+  display: inline-flex;
+}
+
+.failover-trace-modes button {
+  min-height: 44px;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  color: var(--trace-muted);
+  font: 600 12px/1.3 var(--font-sans);
+  cursor: pointer;
+}
+
+.failover-trace-modes button + button {
+  border-left: 1px solid var(--trace-line);
+}
+
+.failover-trace-modes button[aria-pressed='true'] {
+  background: #42323a;
+  color: var(--trace-text);
+  box-shadow: inset 0 -2px var(--trace-mark);
+}
+
+.failover-trace-modes button:hover {
+  color: var(--trace-text);
+}
+
+.failover-trace :is(button, a):focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--trace-mark);
+  outline-offset: 3px;
+}
+
+.failover-trace-attempts {
+  min-height: 98px;
+  margin: 0;
+  padding: 0 0 0 15px;
+  list-style: none;
+}
+
+.failover-trace-attempts li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  border-top: 1px solid var(--trace-line);
+}
+
+.failover-trace-attempts li::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -15px;
+  border-left: 1px solid var(--trace-muted);
+  content: '';
+}
+
+.failover-trace-attempts li:last-child::before {
+  bottom: 50%;
+}
+
+.failover-trace-attempts li::after {
+  position: absolute;
+  top: 50%;
+  left: -15px;
+  width: 11px;
+  border-top: 1px solid var(--trace-muted);
+  content: '';
+}
+
+.failover-trace-provider {
+  display: grid;
+  gap: 3px;
+  font: 13px/1.2 var(--font-mono);
+}
+
+.failover-trace-provider code {
+  color: var(--trace-muted);
+  font-size: 11px;
+}
+
+.failover-trace-status {
+  color: var(--trace-success);
+  font: 600 11px/1.35 var(--font-mono);
+  text-align: right;
+}
+
+.failover-trace-status code {
+  font-size: 13px;
+}
+
+.failover-trace-status[data-code='503'] {
+  color: var(--trace-mark);
+}
+
+.failover-trace-footer {
+  align-items: center;
+  border-top: 1px solid var(--trace-line);
+  color: var(--trace-muted);
+  font: 11px/1.5 var(--font-mono);
+}
+
+.failover-trace-footer code {
+  color: var(--trace-text);
+}
+
+.failover-trace-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--trace-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 390px) {
+  .failover-trace {
+    padding: 16px;
+  }
+}
