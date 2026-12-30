@@ -16,7 +16,7 @@ export function archiveName(os = 'linux', arch = 'amd64') {
 export function installCommand() {
   return release.published
     ? `curl -fsSL ${release.install_script} -o install.sh\nOMNISWITCH_VERSION=${release.tag} sh install.sh`
-    : release.prerelease.install
+    : `git clone https://github.com/${release.prerelease.repo}.git\ncd omniswitch\ngit checkout ${release.prerelease.commit}\ngo build -o omniswitch ./cmd/gateway`
 }
 
 export function dockerCommand() {

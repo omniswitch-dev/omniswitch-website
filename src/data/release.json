@@ -12,9 +12,8 @@
   "prerelease": {
     "repo": "omniswitch-dev/omniswitch",
     "ref": "main",
-    "commit": "5df77bbb1852ac02faa92ce8fcfffca2bcabe6dc",
+    "commit": "ddeb331528d27e5a82bf2b25012475ff73c9e352",
     "go_version": "1.26",
-    "install": "git clone https://github.com/omniswitch-dev/omniswitch.git\ncd omniswitch\ngit checkout 5df77bbb1852ac02faa92ce8fcfffca2bcabe6dc\ngo build -o omniswitch ./cmd/gateway",
     "docker": "docker build -t omniswitch:local .\ndocker run --rm -p 8080:8080 --env-file .env.local \\\n  -v omniswitch-data:/data omniswitch:local"
   },
   "commands": {

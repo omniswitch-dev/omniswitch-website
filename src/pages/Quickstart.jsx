@@ -1,6 +1,6 @@
 import PageShell, { PageSection } from '../components/PageShell.jsx'
 import { CodePanel, TextLink } from '../components/UI.jsx'
-import { installCommand, productDoc } from '../data/product.js'
+import { installCommand, productDoc, repoUrl } from '../data/product.js'
 import release from '../data/release.json'
 
 const configuration = `apiVersion: omniswitch.dev/v1
@@ -28,18 +28,35 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)`
 
 export default function Quickstart() {
+  const gateway = release.published ? 'omniswitch' : './omniswitch'
+  const installTitle = release.published ? 'Install OmniSwitch' : 'Build OmniSwitch'
   return (
     <PageShell
       eyebrow="GET STARTED"
       title="Quickstart"
       lede="Run OmniSwitch locally and send your first model request."
     >
-      <PageSection id="install" title="1. Build the gateway">
-        <p>
-          This guide uses a pinned development source. You need Git, Go{' '}
-          {release.prerelease.go_version} or newer, and a provider API key.
-        </p>
-        <CodePanel title="Build OmniSwitch" language="Shell" code={installCommand()} />
+      <PageSection
+        id="install"
+        title={release.published ? '1. Install the gateway' : '1. Build the gateway'}
+      >
+        {release.published ? (
+          <p>This guide uses the stable release. No Go toolchain is needed.</p>
+        ) : (
+          <p>
+            This source preview includes the current dashboard. It uses Git and Go{' '}
+            {release.prerelease.go_version} or newer. The{' '}
+            <a href={`${repoUrl}/tree/${release.prerelease.commit}`}>pinned source</a> is separate
+            from the stable download.
+          </p>
+        )}
+        <CodePanel title={installTitle} language="Shell" code={installCommand()} />
+        <p>Try the local provider failover demo before configuring a key.</p>
+        <CodePanel
+          title="Run the demo without API keys"
+          language="Shell"
+          code={`${gateway} demo`}
+        />
         <TextLink href={productDoc('docs/DEPLOYMENT.md')}>Docker & Kubernetes deployment</TextLink>
       </PageSection>
       <PageSection id="run" title="2. Configure and start">
@@ -51,7 +68,7 @@ export default function Quickstart() {
         <CodePanel
           title="Start the gateway"
           language="Shell"
-          code={`export OPENAI_API_KEY="your-provider-key"\nexport OMNISWITCH_BOOTSTRAP_API_KEY="$(openssl rand -hex 32)"\nexport OMNISWITCH_KEY="$OMNISWITCH_BOOTSTRAP_API_KEY"\nOMNISWITCH_CONFIG=omniswitch.yaml ./omniswitch serve`}
+          code={`export OPENAI_API_KEY="your-provider-key"\nexport OMNISWITCH_BOOTSTRAP_API_KEY="$(openssl rand -hex 32)"\nexport OMNISWITCH_KEY="$OMNISWITCH_BOOTSTRAP_API_KEY"\nOMNISWITCH_CONFIG=omniswitch.yaml ${gateway} serve`}
         />
         <p>
           Keep this terminal running. In a second terminal, set <code>OMNISWITCH_KEY</code> to the
