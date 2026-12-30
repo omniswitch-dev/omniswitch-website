@@ -1,4 +1,7 @@
 {
+  "git": {
+    "deploymentEnabled": { "codex/current-dashboard-preview": false }
+  },
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
